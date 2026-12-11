@@ -257,19 +257,29 @@ CONVERTING STARDATE TO GREGORIAN
 
 
     private long conv2Gstep(int[] S_n, int iter){
+        /*
+        TODO
+            [] Retool function to increment DOWNWARD from SF.length
+            [] if iter == 0, return S_n[0]
+            [] change initial function call parameter to reflect increment change
+         */
         System.out.println(("conv2Gstep() iteration "+iter));
-        if(iter >= SF.length || iter >= S_n.length){
+        if(iter >= SF.length || iter >= S_n.length-1){
             // If the iterator exceeds the amount of indices, then we've reached the end and
             // don't want to throw an out of range error! Time to unwind the recursion!
             System.out.println("RECURSION COMPLETE, RETURNING AND UNWINDING\n\n\n");
-            return 0;
+            return S_n[iter]; // return seconds
         }
         System.out.println(("S_n[iter] = "+S_n[iter]));
         System.out.println(("SF[iter] = "+SF[iter]));
         long product = S_n[iter] * SF[iter];
         System.out.println(("Product = "+product));
 
-        return product+conv2Gstep(S_n, iter+1);
+        /*
+        FORMULA NEEDS TO BE S_t = SS + 60SM + 3600SH + SD(108 x 10^3) + SY(33.88 x 10^6)
+        how does S_n iterate? Seconds to years or years to seconds? YEARS TO SECONDS
+         */
+        return product+conv2Gstep(S_n, iter-1);
     }
 
     // Formatting the stardate strings
@@ -367,6 +377,12 @@ CONVERTING STARDATE TO GREGORIAN
             jules[0] = (int) S_t;
             return jules;
         }
+
+        /*
+        TODO:
+            [] add in check for unit being calculated and if it's days
+            [] if calculating days, add 212 to quotient
+         */
         /*
         STEPS
             - send dividends to euclidDiv()
