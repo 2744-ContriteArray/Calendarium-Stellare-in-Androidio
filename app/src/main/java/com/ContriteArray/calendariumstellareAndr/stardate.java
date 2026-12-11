@@ -20,6 +20,28 @@ public class stardate
             LocalDateTime.of(1970, 7, 31, 0, 0, 0);
     private Period between;
 
+
+    /*
+        PROCESS/STACK FLOW
+INITIALIZATION
+    - Initialize this.datum with new ArrayList<string>
+    - new LocalDate obj containing current moment
+    - new LocalDate obj containing gregorian zero day
+    - Initialize this.between with new Period obj defined as the period between above LocalDates
+    - subtract 12 days from this.between
+    - this.calcStardate(true)
+    - returns
+    - this.setDatum(above return val)
+    -
+CALCULATING STARDATE
+
+CONVERTING GREGORIAN TO STARDATE
+
+CONVERTING STARDATE TO GREGORIAN
+
+     */
+
+
     // Setter for datum
     public void setDatum(ArrayList<String> when)
     {
@@ -235,7 +257,6 @@ public class stardate
 
 
     private long conv2Gstep(int[] S_n, int iter){
-        // Polymorphic variant of above. Change in parameter types
         System.out.println(("conv2Gstep() iteration "+iter));
         if(iter >= SF.length || iter >= S_n.length){
             // If the iterator exceeds the amount of indices, then we've reached the end and
